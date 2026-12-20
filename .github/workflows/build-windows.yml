@@ -24,7 +24,7 @@ jobs:
           python -m pip install pyinstaller customtkinter
           python -c "import customtkinter; print('CustomTkinter', customtkinter.__version__)"
       - name: Build standalone EXE
-        run: pyinstaller --noconfirm --clean --onefile --windowed --hidden-import=customtkinter --collect-all customtkinter --name ShaderCacheTracker ShaderCacheTracker.py
+        run: python -m PyInstaller --noconfirm --clean --onefile --windowed --hidden-import=customtkinter --collect-all customtkinter --name ShaderCacheTracker ShaderCacheTracker.py
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
