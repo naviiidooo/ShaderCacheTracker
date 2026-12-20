@@ -18,10 +18,10 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install PyInstaller
-        run: python -m pip install --upgrade pip pyinstaller
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip pyinstaller customtkinter
       - name: Build standalone EXE
-        run: pyinstaller --noconfirm --clean --onefile --windowed --name ShaderCacheTracker ShaderCacheTracker.py
+        run: pyinstaller --noconfirm --clean --onefile --windowed --collect-all customtkinter --name ShaderCacheTracker ShaderCacheTracker.py
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
